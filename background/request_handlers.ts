@@ -31,7 +31,7 @@ import {
   initHelp, openImgReq, framesGoBack, enterVisualMode, showVomnibar, parentFrame, nextFrame, performFind, focusFrame,
   handleImageUrl, findContentPort_
 } from "./frame_commands"
-import { onSessionRestored_ } from "./tab_commands"
+import { onSessionRestored_, onTabSelect_ } from "./tab_commands"
 
 let gTabIdOfExtWithVomnibar: number = GlobalConsts.TabIdNone
 let _pageHandlers: Promise<typeof import("./page_handlers")> | null
@@ -675,7 +675,8 @@ set_reqH_([
         clearInterval(timer)
       }
     }, 17)
-  }
+  },
+  /** kFgReq.tabSelect: */ (req: FgReq[kFgReq.tabSelect], port): void => { void onTabSelect_(req, port as Port) }
 ])
 
 const onCompletions = function (this: Port, favIcon0: 0 | 1 | 2, list: Array<Readonly<Suggestion>>

@@ -168,6 +168,8 @@
   "toggleViewSource": "Zobraziť zdrojový kód stránky",
   "toggleVomnibarStyle": "Prepnúť štýly stránky vomnibar",
   "toggleWindow": "Zmeniť stav okna",
+  "enterTabSelectMode": "Select a range of tabs: j/k to extend, o to switch end, x to close, g to group",
+  "groupTabs": "Group the selected tabs",
   "visitPreviousTab": "Prejsť na predtým navštívenú kartu v aktuálnom okne",
   "zoom": "Nastaviť priblíženie aktuálnej karty",
   "zoomIn": "Priblížiť aktuálnu kartu",

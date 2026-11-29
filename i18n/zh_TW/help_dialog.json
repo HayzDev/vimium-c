@@ -175,6 +175,8 @@
   "toggleViewSource": "顯示當前頁面的原始碼",
   "toggleVomnibarStyle": "臨時切換搜尋框的樣式風格",
   "toggleWindow": "改變視窗狀態",
+  "enterTabSelectMode": "Select a range of tabs: j/k to extend, o to switch end, x to close, g to group",
+  "groupTabs": "Group the selected tabs",
   "visitPreviousTab": "切換到最近訪問的上一個分頁",
   "zoom": "縮放網頁",
   "zoomIn": "放大網頁",

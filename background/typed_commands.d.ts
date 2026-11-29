@@ -176,6 +176,7 @@ interface BgCmdOptions {
     target: "current" | "last" | "all" | "others" | "other"
     states: ("normal" | "minimized" | "maximized" | "fullscreen" | "current" | "keep" | "")[] | string
   }
+  [kBgCmd.groupTabs]: { title: string }
 }
 
 interface BgCmdInfoMap {
@@ -496,6 +497,8 @@ interface CmdNameIds {
   toggleViewSource: kBgCmd.toggleTabUrl
   toggleVomnibarStyle: kBgCmd.toggleVomnibarStyle
   toggleWindow: kBgCmd.toggleWindow
+  enterTabSelectMode: kFgCmd.tabSelect
+  groupTabs: kBgCmd.groupTabs
   visitPreviousTab: kBgCmd.visitPreviousTab
   wait: kBgCmd.blank
   zoom: kBgCmd.toggleZoom

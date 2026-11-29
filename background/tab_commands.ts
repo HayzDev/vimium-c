@@ -1,7 +1,7 @@
 import {
   cRepeat, get_cOptions, cPort, curIncognito_, curTabId_, curWndId_, recencyForTab_, set_curWndId_, set_curTabId_,
   copy_, newTabUrl_f, CurCVer_, IsEdg_, OnChrome, OnEdge, OnFirefox, CONST_, reqH_, set_cRepeat, extAllowList_,
-  Origin2_, lastWndId_
+  Origin2_, lastWndId_, set_cPort
 } from "./store"
 import * as BgUtils_ from "./utils"
 import {
@@ -954,4 +954,56 @@ export const toggleWindow = (resolve: OnCmdResolved): void | kBgCmd.toggleWindow
       Windows_.update(otherWndId, change, runtimeError_)
     }
   })
+}
+
+const groupTabIds_ = (ids: number[], title: string | undefined): Promise<boolean> => {
+  if (OnFirefox || OnEdge || !browser_.tabGroups) {
+    showHUD("Tab groups are not supported")
+    return Promise.resolve(false)
+  }
+  return Tabs_.group({ tabIds: ids }).then((groupId): unknown => title && browser_.tabGroups.update(groupId, { title }))
+      .then(() => true, (err: Error): boolean => { showHUD(err.message || "Failed to group tabs"); return false })
+}
+
+export const groupTabs = (resolve: OnCmdResolved): void | kBgCmd.groupTabs => {
+  const title = (get_cOptions<C.groupTabs>().title || "") + ""
+  void Q_(Tabs_.query, { windowId: curWndId_, highlighted: true }).then((tabs): unknown =>
+      tabs && tabs.length ? groupTabIds_(tabs.map(i => i.id), title).then(ok => resolve(ok)) : resolve(0))
+}
+
+/** The active tab stays active (Chrome always highlights it), so the selected range always contains it.
+ * `l` / `r`: how many tabs are selected to its left / right; `right`: which end j/k moves */
+let tabSel: { t: number, l: number, r: number, right: boolean } | null = null // ponytail: one selection at a time
+
+export const onTabSelect_ = async (req: FgReq[kFgReq.tabSelect], port: Port): Promise<void> => {
+  const tabId = port.s.tabId_, a = req.a
+  set_cPort(port)
+  const tab = await Q_(Tabs_.get, tabId), tabs = tab && await Q_(Tabs_.query, { windowId: tab.windowId })
+  if (!tab || !tabs) { return }
+  const i = tab.index
+  if (a === "" || !tabSel || tabSel.t !== tabId) { tabSel = { t: tabId, l: 0, r: 0, right: true } }
+  const sel = tabSel
+  if (a === 1 || a === -1) {
+    // moving the active end past the current tab flips to the other side, like crossing the anchor in Vim
+    if (sel.right ? !sel.r && a < 0 : !sel.l && a > 0) { sel.right = !sel.right }
+    sel.right ? sel.r = Math.max(0, Math.min(tabs.length - 1 - i, sel.r + a))
+        : sel.l = Math.max(0, Math.min(i, sel.l - a))
+  } else if (a === "o") {
+    sel.right = !sel.right
+  }
+  const range = tabs.slice(i - sel.l, i + sel.r + 1)
+  if (a === "x") {
+    tabSel = null
+    Tabs_.remove(range.map(j => j.id), runtimeError_)
+    return
+  }
+  if (a === "g" || a === "esc") {
+    tabSel = null
+    a === "g" && await groupTabIds_(range.map(j => j.id), req.t)
+    Tabs_.highlight({ windowId: tab.windowId, tabs: i }, runtimeError_)
+    return
+  }
+  // the first index gets focused, so keep the current tab first
+  Tabs_.highlight({ windowId: tab.windowId, tabs: [i].concat(range.map(j => j.index).filter(j => j !== i)) }
+      , runtimeError_)
 }

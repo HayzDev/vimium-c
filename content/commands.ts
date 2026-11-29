@@ -666,5 +666,29 @@ set_contentCommands_([
       runFallbackKey(options, maxStep ? !1 : 2)
     }
   },
-  /* kFgCmd.goToMark: */ goToMark_
+  /* kFgCmd.goToMark: */ goToMark_,
+  /* kFgCmd.tabSelect: */ (): void => {
+    const exit = (): void => { removeHandler_(kHandler.tabSelect); hudHide() }
+    hudShow(kTip.raw, "Tab select: j/k extend, o other end, x close, g group, Esc exit")
+    post_({ H: kFgReq.tabSelect, a: "" })
+    replaceOrSuppressMost_(kHandler.tabSelect, (event): HandlerResult => {
+      if (event.i === kKeyCode.ime) { return HandlerResult.Nothing }
+      const key = getMappedKey(event, kModeId.NO_MAP_KEY)
+      const move = key === "j" || key === "h" || key === "left" ? -1 : key === "k" || key === "l" || key === "right" ? 1
+          : 0
+      if (isEscape_(key)) {
+        exit(); post_({ H: kFgReq.tabSelect, a: "esc" })
+      } else if (move || key === "o") {
+        post_({ H: kFgReq.tabSelect, a: move || "o" })
+      } else if (key === "x") {
+        exit(); post_({ H: kFgReq.tabSelect, a: "x" })
+      } else if (key === "g") {
+        const title = prompt("Name the tab group (leave empty for none):", "")
+        title != null && (exit(), post_({ H: kFgReq.tabSelect, a: "g", t: title.trim() }))
+      } else {
+        return key.length === 1 ? HandlerResult.Prevent : HandlerResult.Nothing // swallow other plain keys
+      }
+      return HandlerResult.Prevent
+    })
+  }
 ])

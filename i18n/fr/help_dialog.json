@@ -169,6 +169,8 @@
   "toggleViewSource": "Voir la source de la page",
   "toggleVomnibarStyle": "Alterner les styles de la page Vomnibar",
   "toggleWindow": "Changer l'état de la fenêtre",
+  "enterTabSelectMode": "Select a range of tabs: j/k to extend, o to switch end, x to close, g to group",
+  "groupTabs": "Group the selected tabs",
   "visitPreviousTab": "Aller à l'onglet précédemment visité sur la fenêtre courante",
   "zoom": "Zoomer/Dézoomer l'onglet courant",
   "zoomIn": "Zoomer l'onglet courant",

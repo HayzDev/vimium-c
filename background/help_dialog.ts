@@ -369,6 +369,8 @@ const commandGroups_: {
     , "copyWindowInfo", 1, "$format=\"${title}: ${url}\", join:true/string, decoded"
     , "captureTab"
     , "toggleWindow", "$states=\"normal,maximized\""
+    , "enterTabSelectMode"
+    , "groupTabs", "$title=\"\""
   ],
   misc: [
     "showHelp"

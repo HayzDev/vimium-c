@@ -168,6 +168,8 @@
   "toggleViewSource": "View page source",
   "toggleVomnibarStyle": "Toggle styles of vomnibar page",
   "toggleWindow": "Change window status",
+  "enterTabSelectMode": "Select a range of tabs: j/k to extend, o to switch end, x to close, g to group",
+  "groupTabs": "Group the selected tabs",
   "visitPreviousTab": "Go to previously-visited tab on current window",
   "zoom": "Make a current tab zoom",
   "zoomIn": "Make a current tab zoom in",
